@@ -1,0 +1,516 @@
+/* =========================================================
+   PASKONG PINOY — page-specific styles
+   main.css owns the shared header, footer, container and font.
+   Every selector is scoped to .pp-page inside <main>.
+========================================================= */
+.page-content .pp-page {
+  --pp-blue: #23407c;
+  --pp-navy: #12213f;
+  --pp-heading: #091024;
+  --pp-text: #3a445c;
+  --pp-tint: #f6f8fc;
+  --pp-border: #e0e5ee;
+  --pp-red: #b42b38;
+  --pp-gold: #d8ad62;
+  --pp-green: #28624d;
+  --pp-shadow: 0 10px 30px rgba(10, 20, 40, .07);
+  color: var(--pp-text);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.pp-page, .pp-page *, .pp-page *::before, .pp-page *::after { box-sizing: border-box; }
+/* Keep the effective 1200px content width of main.css (which uses content-box). */
+.pp-page .container { max-width: 1248px; }
+.pp-page h1, .pp-page h2, .pp-page h3 { color: var(--pp-heading); line-height: 1.2; margin: 0; }
+.pp-page h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); letter-spacing: -.035em; margin-bottom: .75rem; }
+.pp-page h3 { font-size: 1.06rem; margin-bottom: .45rem; }
+.pp-page p { margin: 0; }
+.pp-page img { display: block; max-width: 100%; }
+.pp-page a { color: var(--pp-blue); }
+.pp-page a:focus-visible, .pp-page summary:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 4px; }
+.pp-page .pp-eyebrow { color: var(--pp-red); font-weight: 700; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .65rem; }
+.pp-page .pp-eyebrow span { color: #a77930; margin-right: .3rem; }
+.pp-page .pp-muted { font-size: .95rem; }
+.pp-page .pp-section { padding: clamp(2.4rem, 5vw, 4rem) 0; }
+.pp-page .pp-section-tint { background: var(--pp-tint); border-block: 1px solid var(--pp-border); }
+.pp-page .pp-section-head { max-width: 74ch; margin-bottom: 1.55rem; }
+.pp-page [id] { scroll-margin-top: 1.5rem; }
+
+/* HERO: familiar OFCS blues, with a subtle festive cream and gold accent. */
+.pp-page .pp-hero {
+  padding: clamp(2rem, 4.5vw, 3.7rem) 0;
+  background: radial-gradient(ellipse at 90% 0%, #fff3dc 0%, transparent 50%), var(--pp-tint);
+  border-top: 3px solid var(--pp-gold);
+  border-bottom: 1px solid var(--pp-border);
+}
+.pp-page .pp-hero-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.pp-page .pp-hero-copy h1 { font-size: clamp(2.6rem, 5.4vw, 4.65rem); line-height: 1.06; letter-spacing: -.055em; color: var(--pp-navy); margin-bottom: .8rem; }
+.pp-page .pp-hero-copy h1 span { color: var(--pp-blue); }
+.pp-page .pp-hero-copy .pp-hero-subtitle { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 700; color: var(--pp-navy); margin-bottom: .7rem; line-height: 1.4; }
+.pp-page .pp-hero-copy > p:not(.pp-eyebrow):not(.pp-hero-subtitle) { max-width: 50ch; }
+.pp-page .pp-hero-art { border-radius: 16px; overflow: hidden; border: 1px solid #d6b77e; box-shadow: 0 16px 35px rgba(10, 20, 40, .15); background: var(--pp-navy); }
+/* No cropping: all of the banner, including its text, stays visible at every size. */
+.pp-page .pp-hero-art img { width: 100%; height: auto; }
+.pp-page .pp-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.pp-page .pp-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1.15rem; min-height: 46px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .94rem; line-height: 1.35; text-align: center; transition: background .18s ease, box-shadow .18s ease; }
+.pp-page .pp-btn-primary { background: var(--pp-blue); color: #fff; box-shadow: 0 10px 24px rgba(35, 64, 124, .2); }
+.pp-page .pp-btn-primary:hover { background: #192f60; }
+.pp-page .pp-btn-secondary { background: #fff; color: var(--pp-blue); border-color: #d7deee; }
+.pp-page .pp-btn-secondary:hover { background: #eaf0fa; }
+
+/* EVENT DETAILS STRIP */
+.pp-page .pp-details { background: #fff; border-bottom: 1px solid var(--pp-border); }
+.pp-page .pp-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 1.2rem 0; }
+.pp-page .pp-fact { display: flex; align-items: center; gap: .75rem; padding: .25rem 1rem; min-width: 0; }
+.pp-page .pp-fact:first-child { padding-left: 0; }
+.pp-page .pp-fact:last-child { padding-right: 0; }
+.pp-page .pp-fact + .pp-fact { border-left: 1px solid var(--pp-border); }
+.pp-page .pp-fact dl { margin: 0; min-width: 0; }
+.pp-page .pp-fact dt { font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--pp-blue); }
+.pp-page .pp-fact dd { margin: .1rem 0 0; font-weight: 700; line-height: 1.4; font-size: .92rem; color: var(--pp-navy); }
+.pp-page .pp-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; background: #eaf0fa; color: var(--pp-blue); border-radius: 12px; }
+.pp-page .pp-icon svg { width: 22px; height: 22px; }
+.pp-page .pp-icon-red { background: #fcebee; color: var(--pp-red); }
+.pp-page .pp-icon-gold { background: #fff2db; color: #8a5e20; }
+.pp-page .pp-icon-green { background: #e8f3ee; color: var(--pp-green); }
+
+/* ABOUT & SEASONAL GREETING */
+.pp-page .pp-about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.pp-page .pp-greeting { background: #fff9ed; border: 1px solid #ead8b8; border-radius: 16px; padding: 1.6rem 1.5rem; text-align: center; }
+.pp-page .pp-parol { display: block; width: 52px; height: 52px; margin: 0 auto .75rem; color: #a77930; }
+.pp-page .pp-greeting-title { font-size: clamp(1.35rem, 2.5vw, 1.8rem); color: var(--pp-red); font-weight: 700; letter-spacing: -.03em; margin-bottom: .4rem; line-height: 1.3; }
+.pp-page .pp-greeting > p:last-child { max-width: 37ch; margin-inline: auto; font-size: .95rem; }
+
+/* ACTIVITY CARDS */
+.pp-page .pp-highlights-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.pp-page .pp-card, .pp-page .pp-panel { background: #fff; border: 1px solid var(--pp-border); border-radius: 14px; box-shadow: var(--pp-shadow); min-width: 0; }
+.pp-page .pp-card { padding: 1.3rem 1.2rem; }
+.pp-page .pp-card .pp-icon { margin-bottom: .9rem; }
+.pp-page .pp-card p { font-size: .93rem; }
+
+/* PROGRAM AND VENUE */
+.pp-page .pp-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.pp-page .pp-panel { padding: clamp(1.25rem, 3vw, 2rem); }
+.pp-page .pp-timeline { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.pp-page .pp-timeline li { position: relative; padding: 0 0 1.2rem 1.65rem; }
+.pp-page .pp-timeline li:last-child { padding-bottom: 0; }
+.pp-page .pp-timeline li::before { content: ''; position: absolute; top: .4rem; left: .36rem; bottom: -.4rem; border-left: 2px solid #e3e9f3; }
+.pp-page .pp-timeline li:last-child::before { display: none; }
+.pp-page .pp-timeline li::after { content: ''; position: absolute; top: .3rem; left: 0; width: .8rem; height: .8rem; border-radius: 50%; background: var(--pp-blue); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--pp-blue); }
+.pp-page .pp-timeline h3 { margin-bottom: .2rem; font-size: 1rem; }
+.pp-page .pp-timeline p { font-size: .9rem; }
+.pp-page .pp-venue-list { margin: .8rem 0 1.25rem; }
+.pp-page .pp-venue-list > div { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--pp-border); font-size: .92rem; }
+.pp-page .pp-venue-list dt { color: var(--pp-navy); font-weight: 700; }
+.pp-page .pp-venue-list dd { margin: 0; }
+.pp-page .pp-text-link { font-weight: 700; color: var(--pp-blue); text-decoration: none; }
+.pp-page .pp-text-link:hover { text-decoration: underline; }
+.pp-page .pp-map { width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 12px; display: block; margin: 1rem 0; }
+
+/* GALLERY — six featured photos, expandable to the full collection. */
+.pp-page .pp-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.pp-page .pp-gallery figure { margin: 0; min-width: 0; border: 1px solid var(--pp-border); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: var(--pp-shadow); }
+.pp-page .pp-gallery-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--pp-tint); overflow: hidden; cursor: zoom-in; }
+/* Keep group photos and portraits fully visible, rather than cropping faces. */
+.pp-page .pp-gallery-photo img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.pp-page .pp-gallery-photo:focus-visible { outline-offset: -4px; }
+.pp-page .pp-gallery-actions { display: flex; flex-direction: column; align-items: center; gap: .55rem; margin-top: 1.5rem; }
+.pp-page .pp-gallery-actions .pp-btn { font-family: inherit; cursor: pointer; }
+.pp-page .pp-gallery-count { font-size: .85rem; }
+.pp-page .pp-gallery-actions[hidden], .pp-page .pp-gallery figure[hidden] { display: none; }
+@media (hover: hover) {
+  .pp-page .pp-gallery figure:hover { border-color: var(--pp-gold); }
+}
+
+/* Full-size viewer — native dialog supplies focus trapping and Escape to close. */
+.pp-page .pp-gallery-dialog { width: min(960px, calc(100% - 2rem)); max-width: none; max-height: calc(100% - 2rem); padding: 0; border: 1px solid var(--pp-border); border-radius: 16px; background: #fff; color: var(--pp-navy); box-shadow: 0 20px 60px rgba(10, 20, 40, .3); overflow: auto; }
+.pp-page .pp-gallery-dialog::backdrop { background: rgba(9, 16, 36, .82); }
+.pp-page .pp-gallery-dialog-top, .pp-page .pp-gallery-dialog-bottom { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding: .85rem 1rem; }
+.pp-page .pp-gallery-dialog-top h2 { margin: 0; font-size: clamp(1rem, 2.3vw, 1.25rem); letter-spacing: -.02em; }
+.pp-page .pp-gallery-stage { display: grid; place-items: center; height: min(65vh, 620px); height: min(65dvh, 620px); min-height: 100px; background: var(--pp-navy); }
+.pp-page .pp-gallery-full { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
+.pp-page .pp-gallery-close, .pp-page .pp-gallery-nav { display: inline-flex; justify-content: center; align-items: center; gap: .35rem; min-height: 44px; min-width: 44px; padding: .4rem .75rem; background: #fff; border: 1px solid var(--pp-border); border-radius: 10px; font: inherit; font-size: .88rem; font-weight: 700; color: var(--pp-blue); cursor: pointer; }
+.pp-page .pp-gallery-close { font-size: 1.65rem; line-height: 1; flex-shrink: 0; }
+.pp-page .pp-gallery-close:hover, .pp-page .pp-gallery-nav:hover { background: var(--pp-tint); }
+.pp-page .pp-gallery-position { text-align: center; font-size: .85rem; font-weight: 700; }
+.pp-page .pp-gallery-section button:focus-visible { outline: 3px solid var(--pp-red); outline-offset: 3px; }
+/* Prevent the background page from scrolling while the viewer is open. */
+body:has(.pp-page .pp-gallery-dialog[open]) { overflow: hidden; }
+
+/* REGISTRATION — navy keeps this festive CTA in the OFCS visual family. */
+.pp-page .pp-register-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 2rem; align-items: center; padding: clamp(1.5rem, 4.5vw, 3rem); background: radial-gradient(circle at 95% 0%, #34548c 0%, transparent 45%), var(--pp-navy); border: 1px solid #304874; border-top: 3px solid var(--pp-gold); border-radius: 16px; color: #e7ecf6; }
+.pp-page .pp-register-box .pp-eyebrow, .pp-page .pp-register-box .pp-eyebrow span { color: #f4cf89; }
+.pp-page .pp-register-box h2 { color: #fff; }
+.pp-page .pp-register-box p { max-width: 65ch; }
+.pp-page .pp-register-action { display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; }
+.pp-page .pp-btn-light { color: var(--pp-navy); background: #fff; border-color: #fff; }
+.pp-page .pp-btn-light:hover { background: #fff0d2; border-color: #fff0d2; }
+.pp-page .pp-register-action small { font-size: .76rem; }
+.pp-page .pp-register-box a:focus-visible { outline-color: #f4cf89; }
+
+/* FAQ: native details/summary works with touch and keyboard. */
+.pp-page .pp-faq-section { padding-top: .25rem; }
+.pp-page .pp-faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.pp-page .pp-faq { display: grid; gap: .65rem; }
+.pp-page .pp-faq details { border: 1px solid var(--pp-border); border-radius: 12px; background: #fff; }
+.pp-page .pp-faq summary { display: flex; justify-content: space-between; gap: .75rem; align-items: center; cursor: pointer; padding: .85rem 1rem; min-height: 48px; font-weight: 700; color: var(--pp-navy); font-size: .95rem; line-height: 1.5; list-style: none; border-radius: 12px; }
+.pp-page .pp-faq summary::-webkit-details-marker { display: none; }
+.pp-page .pp-faq summary::after { content: '+'; color: var(--pp-blue); font-size: 1.3rem; flex: 0 0 1rem; text-align: center; line-height: 1; }
+.pp-page .pp-faq details[open] summary::after { content: '−'; }
+.pp-page .pp-faq summary:hover { background: var(--pp-tint); }
+.pp-page .pp-faq details > p { padding: 0 1rem 1rem; font-size: .94rem; }
+.pp-page .pp-closing { background: #fff9ed; border-block: 1px solid #ead8b8; text-align: center; padding: 1.05rem 0; }
+.pp-page .pp-closing .container { display: flex; gap: .7rem; align-items: center; justify-content: center; }
+.pp-page .pp-closing p { color: var(--pp-navy); font-size: .9rem; font-weight: 700; }
+.pp-page .pp-closing span { color: #a77930; }
+
+/* =========================================================
+   RESPONSIVE — tablet, phone, and very small phone screens
+========================================================= */
+@media (max-width: 980px) {
+  .pp-page .pp-hero-grid { grid-template-columns: 1fr; }
+  .pp-page .pp-hero-copy { max-width: 720px; }
+  .pp-page .pp-hero-art { width: 100%; max-width: 800px; }
+  .pp-page .pp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 0; }
+  .pp-page .pp-fact:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .pp-page .pp-fact:nth-child(even) { padding-right: 0; }
+  .pp-page .pp-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-page .pp-about-grid { gap: 1.5rem; }
+}
+@media (max-width: 700px) {
+  .pp-page .container { padding-inline: 1rem; }
+  .pp-page .pp-about-grid, .pp-page .pp-info-grid, .pp-page .pp-register-box, .pp-page .pp-faq-grid { grid-template-columns: 1fr; }
+  .pp-page .pp-register-box { gap: 1.25rem; }
+  .pp-page .pp-register-action { align-items: flex-start; text-align: left; }
+  .pp-page .pp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .pp-page .pp-hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+  .pp-page .pp-actions { flex-direction: column; }
+  .pp-page .pp-actions .pp-btn, .pp-page .pp-register-action .pp-btn { width: 100%; }
+  .pp-page .pp-register-action { align-items: center; text-align: center; }
+  .pp-page .pp-facts { grid-template-columns: 1fr; gap: 0; padding: .4rem 0; }
+  .pp-page .pp-fact, .pp-page .pp-fact:nth-child(n) { padding: .75rem 0; border-left: 0; }
+  .pp-page .pp-fact + .pp-fact { border-top: 1px solid var(--pp-border); }
+  .pp-page .pp-highlights-grid { grid-template-columns: 1fr; }
+  .pp-page .pp-venue-list > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-page .pp-btn { transition: none; } }
+
+/* =========================================================
+   PASKONG PINOY — SPONSORS
+========================================================= */
+
+.pp-page .pp-sponsors {
+    background: linear-gradient(
+        180deg,
+        var(--pp-tint) 0%,
+        #ffffff 100%
+    );
+    border-top: 1px solid var(--pp-border);
+}
+
+/* Section heading */
+
+.pp-page .pp-sponsors-header {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.pp-page .pp-sponsors-header h2 {
+    margin-bottom: 0.85rem;
+}
+
+.pp-page .pp-sponsors-header > p:last-child {
+    line-height: 1.75;
+    color: var(--pp-text);
+}
+
+/* Sponsor layout */
+
+.pp-page .pp-sponsors-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Individual sponsor cards */
+
+.pp-page .pp-sponsor-card {
+    flex: 0 0 calc((100% - 2.5rem) / 3);
+    min-width: 0;
+    min-height: 160px;
+    padding: 1.5rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ffffff;
+    border: 1px solid var(--pp-border);
+    border-radius: 14px;
+    box-shadow: var(--pp-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Subtle festive hover effect */
+
+@media (hover: hover) {
+    .pp-page .pp-sponsor-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--pp-gold);
+        box-shadow: 0 12px 30px rgba(10, 20, 40, 0.10);
+    }
+}
+
+/* Sponsor logos */
+
+.pp-page .pp-sponsor-card img {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: 100px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Sponsors without logos */
+
+.pp-page .pp-sponsor-text {
+    text-align: center;
+}
+
+.pp-page .pp-sponsor-text h3 {
+    margin: 0;
+    color: var(--pp-blue);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* Filipino thank-you message */
+
+.pp-page .pp-sponsors-thanks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.pp-page .pp-sponsors-thanks p {
+    color: var(--pp-navy);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.pp-page .pp-sponsors-thanks span {
+    color: #a77930;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   SPONSORS — RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+    .pp-page .pp-sponsors-grid {
+        gap: 1rem;
+    }
+
+    .pp-page .pp-sponsor-card {
+        flex-basis: calc((100% - 2rem) / 3);
+        min-height: 140px;
+        padding: 1rem;
+    }
+
+    .pp-page .pp-sponsor-card img {
+        height: 90px;
+    }
+}
+
+@media (max-width: 650px) {
+    .pp-page .pp-sponsor-card {
+        flex-basis: calc((100% - 1rem) / 2);
+        min-height: 130px;
+    }
+
+    .pp-page .pp-sponsor-card img {
+        height: 80px;
+    }
+
+    .pp-page .pp-sponsors-header {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .pp-page .pp-sponsor-card {
+        flex-basis: 100%;
+        min-height: 120px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-page .pp-sponsor-card {
+        transition: none;
+    }
+
+    .pp-page .pp-sponsor-card:hover {
+        transform: none;
+    }
+}
+
+/* Remove gap between closing banner and footer */
+.page-content + .site-footer {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   PASKONG PINOY — OFFICIAL PROGRAM
+   Append to the bottom of paskongpinoy.css.
+========================================================= */
+
+/* The full schedule now needs its own row; keep the venue below. */
+.pp-page .pp-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.pp-page .pp-program-panel {
+    border-top: 3px solid var(--pp-gold);
+}
+
+.pp-page .pp-program-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.pp-page .pp-program-hosts {
+    margin-top: .4rem;
+    font-size: .9rem;
+}
+
+.pp-page .pp-program-hosts span {
+    margin-inline: .35rem;
+    color: #a77930;
+}
+
+.pp-page .pp-program-theme {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #ead8b8;
+    border-radius: 12px;
+    background: #fff9ed;
+}
+
+.pp-page .pp-program-theme h3 {
+    color: var(--pp-red);
+    font-size: 1.12rem;
+}
+
+.pp-page .pp-program-theme p {
+    font-size: .95rem;
+}
+
+/* Reuse the existing timeline dots and connecting line. */
+.pp-page .pp-program-timeline > li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: .25rem 1rem;
+    align-items: start;
+    padding-bottom: 1.15rem;
+}
+
+.pp-page .pp-program-timeline > li:last-child {
+    padding-bottom: 0;
+}
+
+.pp-page .pp-program-timeline .pp-program-time {
+    color: var(--pp-blue);
+    font-size: .9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.pp-page .pp-program-timeline h3 {
+    line-height: 1.4;
+}
+
+.pp-page .pp-program-timeline .pp-program-highlight h3 {
+    color: var(--pp-green);
+}
+
+.pp-page .pp-program-timeline .pp-program-highlight::after {
+    background: var(--pp-green);
+    box-shadow: 0 0 0 1px var(--pp-green);
+}
+
+/* Native disclosure: no JavaScript needed. */
+.pp-page .pp-program-speakers {
+    margin-top: .45rem;
+    background: var(--pp-tint);
+    border: 1px solid var(--pp-border);
+    border-radius: 10px;
+}
+
+.pp-page .pp-program-speakers summary {
+    padding: .7rem .85rem;
+    cursor: pointer;
+    color: var(--pp-blue);
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.pp-page .pp-program-speaker-list {
+    padding: 0 .85rem .85rem;
+}
+
+.pp-page .pp-program-speaker-list p + p {
+    margin-top: .65rem;
+}
+
+@media (max-width: 600px) {
+    .pp-page .pp-program-timeline > li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .2rem;
+    }
+
+    .pp-page .pp-program-header .pp-program-download {
+        width: 100%;
+    }
+
+    .pp-page .pp-program-theme {
+        padding: 1rem;
+    }
+}
+
+
+/* Registration is closed — status badges are informational, not buttons. */
+.pp-page .pp-sold-out-badge { display: inline-flex; align-items: center; justify-content: center; align-self: center; gap: .45rem; padding: .55rem .9rem; border: 1px solid #ebc7cd; border-radius: 999px; background: #fcebee; color: #a52533; font-size: .88rem; font-weight: 700; line-height: 1.35; text-transform: uppercase; letter-spacing: .045em; }
+.pp-page .pp-sold-out-badge::before { content: ''; width: .5rem; height: .5rem; flex: 0 0 .5rem; border-radius: 50%; background: currentColor; }
+.pp-page .pp-register-box .pp-sold-out-badge { background: #fff0d2; color: #713c18; border-color: #f4cf89; }
+@media (max-width: 480px) {
+  .pp-page .pp-actions .pp-sold-out-badge { align-self: flex-start; }
+  .pp-page .pp-gallery { gap: .65rem; }
+  .pp-page .pp-gallery-dialog { width: calc(100% - 1rem); max-height: calc(100% - 1rem); }
+  .pp-page .pp-gallery-dialog-top, .pp-page .pp-gallery-dialog-bottom { padding: .7rem; }
+  .pp-page .pp-gallery-actions .pp-btn { width: 100%; }
+}
+@media (max-width: 360px) {
+  .pp-page .pp-gallery-nav span { display: none; }
+}
