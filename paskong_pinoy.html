@@ -117,12 +117,12 @@
                             <p class="pp-hero-subtitle">Celebrating Christmas, culture &amp; community.</p>
                             <p>Come together with family and friends to experience the warmth of a Filipino Christmas right here in the Okanagan.</p>
                             <div class="pp-actions">
-                                <a class="pp-btn pp-btn-primary" href="#pp-registration">Registration <span aria-hidden="true">→</span></a>
+                                <span class="pp-sold-out-badge">Sold out</span>
                                 <a class="pp-btn pp-btn-secondary" href="#pp-event-details">Event details</a>
                             </div>
                         </div>
                         <div class="pp-hero-art">
-                            <img src="assets/images/paskong-pinoy-banner.webp" width="1672" height="941" alt="Glowing Filipino parol lanterns and Christmas lights welcoming guests to the OFCS Paskong Pinoy celebration." fetchpriority="high">
+                            <img src="assets/images/paskongpinoyhero.png" width="1672" height="941" alt="Glowing Filipino parol lanterns and Christmas lights welcoming guests to the OFCS Paskong Pinoy celebration." fetchpriority="high">
                         </div>
                     </div>
                 </section>
@@ -299,47 +299,330 @@
                     </div>
                 </section>
 
-                <!-- GALLERY: Replace each pp-photo-placeholder div with an image, e.g.
-                     <img src="assets/images/christmas/photo-1.jpg" alt="Describe the actual photo" loading="lazy" width="800" height="600">
-                     Update captions as appropriate. No stock photos are used. -->
-                <section class="pp-section pp-section-tint" aria-labelledby="pp-gallery-title">
+                <!-- GALLERY: Save your 17 photos in assets/images/christmas/ as photo-1.jpg
+                     through photo-17.jpg, or update the href AND src paths below.
+                     Update alt text to describe each actual photo. Put your favourites first.
+                     The extra photos are in an inert template until visitors choose View all photos.
+                     Optional: use a small thumbnail in src and the larger original in href. -->
+                <section class="pp-section pp-section-tint pp-gallery-section" aria-labelledby="pp-gallery-title">
                     <div class="container">
                         <div class="pp-section-head">
                             <p class="pp-eyebrow">Community memories</p>
                             <h2 id="pp-gallery-title">Christmas through the years</h2>
                             <p>A place to look back on the people, traditions and moments that make our Christmas celebrations special.</p>
                         </div>
-                        <div class="pp-gallery">
+                        <div class="pp-gallery" id="pp-gallery-grid">
                             <figure>
-                                <div class="pp-photo-placeholder" aria-hidden="true"><span>✦</span><small>Photo coming soon</small></div>
-                                <figcaption>Celebrating together</figcaption>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-1.jpg" aria-label="Enlarge Christmas celebration photo 1">
+                                    <img src="assets/images/christmas/photo-1.jpg" alt="OFCS Christmas celebration photo 1" loading="lazy" decoding="async">
+                                </a>
                             </figure>
                             <figure>
-                                <div class="pp-photo-placeholder pp-photo-warm" aria-hidden="true"><span>✧</span><small>Photo coming soon</small></div>
-                                <figcaption>Filipino Christmas traditions</figcaption>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-2.jpg" aria-label="Enlarge Christmas celebration photo 2">
+                                    <img src="assets/images/christmas/photo-2.jpg" alt="OFCS Christmas celebration photo 2" loading="lazy" decoding="async">
+                                </a>
                             </figure>
                             <figure>
-                                <div class="pp-photo-placeholder pp-photo-green" aria-hidden="true"><span>✦</span><small>Photo coming soon</small></div>
-                                <figcaption>Making memories</figcaption>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-3.jpg" aria-label="Enlarge Christmas celebration photo 3">
+                                    <img src="assets/images/christmas/photo-3.jpg" alt="OFCS Christmas celebration photo 3" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-4.jpg" aria-label="Enlarge Christmas celebration photo 4">
+                                    <img src="assets/images/christmas/photo-4.jpg" alt="OFCS Christmas celebration photo 4" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-5.jpg" aria-label="Enlarge Christmas celebration photo 5">
+                                    <img src="assets/images/christmas/photo-5.jpg" alt="OFCS Christmas celebration photo 5" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-6.jpg" aria-label="Enlarge Christmas celebration photo 6">
+                                    <img src="assets/images/christmas/photo-6.jpg" alt="OFCS Christmas celebration photo 6" loading="lazy" decoding="async">
+                                </a>
                             </figure>
                         </div>
+
+                        <!-- Additional photos (not downloaded until the gallery is expanded). -->
+                        <template id="pp-gallery-extra">
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-7.jpg" aria-label="Enlarge Christmas celebration photo 7">
+                                    <img src="assets/images/christmas/photo-7.jpg" alt="OFCS Christmas celebration photo 7" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-8.jpg" aria-label="Enlarge Christmas celebration photo 8">
+                                    <img src="assets/images/christmas/photo-8.jpg" alt="OFCS Christmas celebration photo 8" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-9.jpg" aria-label="Enlarge Christmas celebration photo 9">
+                                    <img src="assets/images/christmas/photo-9.jpg" alt="OFCS Christmas celebration photo 9" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-10.jpg" aria-label="Enlarge Christmas celebration photo 10">
+                                    <img src="assets/images/christmas/photo-10.jpg" alt="OFCS Christmas celebration photo 10" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-11.jpg" aria-label="Enlarge Christmas celebration photo 11">
+                                    <img src="assets/images/christmas/photo-11.jpg" alt="OFCS Christmas celebration photo 11" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-12.jpg" aria-label="Enlarge Christmas celebration photo 12">
+                                    <img src="assets/images/christmas/photo-12.jpg" alt="OFCS Christmas celebration photo 12" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-13.jpg" aria-label="Enlarge Christmas celebration photo 13">
+                                    <img src="assets/images/christmas/photo-13.jpg" alt="OFCS Christmas celebration photo 13" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-14.jpg" aria-label="Enlarge Christmas celebration photo 14">
+                                    <img src="assets/images/christmas/photo-14.jpg" alt="OFCS Christmas celebration photo 14" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-15.jpg" aria-label="Enlarge Christmas celebration photo 15">
+                                    <img src="assets/images/christmas/photo-15.jpg" alt="OFCS Christmas celebration photo 15" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-16.jpg" aria-label="Enlarge Christmas celebration photo 16">
+                                    <img src="assets/images/christmas/photo-16.jpg" alt="OFCS Christmas celebration photo 16" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                            <figure>
+                                <a class="pp-gallery-photo" href="assets/images/christmas/photo-17.jpg" aria-label="Enlarge Christmas celebration photo 17">
+                                    <img src="assets/images/christmas/photo-17.jpg" alt="OFCS Christmas celebration photo 17" loading="lazy" decoding="async">
+                                </a>
+                            </figure>
+                        </template>
+                        <div class="pp-gallery-actions" hidden>
+                            <button type="button"
+                                    class="pp-btn pp-btn-secondary"
+                                    id="pp-gallery-toggle"
+                                    aria-controls="pp-gallery-grid">
+                                Load more photos +
+                            </button>
+
+                            <p class="pp-gallery-count" aria-live="polite">
+                                Showing 6 of 37 photos
+                            </p>
+                        </div>
+
+                        <!-- Accessible image viewer: native dialog, no external library required. -->
+                        <dialog class="pp-gallery-dialog" id="pp-gallery-dialog" aria-labelledby="pp-gallery-dialog-title">
+                            <div class="pp-gallery-dialog-top">
+                                <h2 id="pp-gallery-dialog-title">Christmas through the years</h2>
+                                <button type="button" class="pp-gallery-close" aria-label="Close photo viewer" autofocus>×</button>
+                            </div>
+                            <div class="pp-gallery-stage">
+                                <img class="pp-gallery-full" alt="">
+                            </div>
+                            <div class="pp-gallery-dialog-bottom">
+                                <button type="button" class="pp-gallery-nav pp-gallery-prev" aria-label="Previous photo">‹ <span>Previous</span></button>
+                                <p class="pp-gallery-position" aria-live="polite"></p>
+                                <button type="button" class="pp-gallery-nav pp-gallery-next" aria-label="Next photo"><span>Next</span> ›</button>
+                            </div>
+                        </dialog>
                     </div>
                 </section>
 
-                <!-- REGISTRATION: Verify the Eventbrite link is for the correct event before publishing.
-                     If you prefer your existing embedded checkout, replace the registration button
-                     with your Eventbrite widget markup and script inside this section. -->
+                <script>
+                    // Paskong Pinoy gallery (isolated from the site's existing navigation script).
+                    (() => {
+                        const section = document.querySelector('.pp-gallery-section');
+                        const grid = section.querySelector('#pp-gallery-grid');
+                        const extra = section.querySelector('#pp-gallery-extra');
+                        const actions = section.querySelector('.pp-gallery-actions');
+                        const toggle = section.querySelector('#pp-gallery-toggle');
+                        const count = section.querySelector('.pp-gallery-count');
+                        const dialog = section.querySelector('#pp-gallery-dialog');
+                        const full = dialog.querySelector('.pp-gallery-full');
+                        const position = dialog.querySelector('.pp-gallery-position');
+                        const close = dialog.querySelector('.pp-gallery-close');
+                        const initialPhotos = Array.from(grid.querySelectorAll('.pp-gallery-photo'));
+
+                        const extraPhotos = Array.from(
+                            extra.content.querySelectorAll('.pp-gallery-photo')
+                        );
+
+                        // Preserve the existing photos and image paths.
+                        const photoData = [...initialPhotos, ...extraPhotos].map(link => ({
+                            src: link.getAttribute('href'),
+                            thumbnail: link.querySelector('img').getAttribute('src'),
+                            alt: link.querySelector('img').alt
+                        }));
+
+                        // Automatically add the remaining photos.
+                        const TOTAL_PHOTOS = 37;
+                        const BATCH_SIZE = 6;
+
+                        for (let i = photoData.length + 1; i <= TOTAL_PHOTOS; i++) {
+                            photoData.push({
+                                src: `assets/images/christmas/photo-${i}.jpg`,
+                                thumbnail: `assets/images/christmas/photo-${i}.jpg`,
+                                alt: `OFCS Christmas celebration photo ${i}`
+                            });
+                        }
+
+                        const INITIAL_COUNT = initialPhotos.length;
+
+                        let visibleCount = INITIAL_COUNT;
+                        let current = 0;
+                        let opener = null;
+
+                        // Create individual photo cards only when needed.
+                        const createPhoto = (photo, index) => {
+                            const figure = document.createElement('figure');
+
+                            const link = document.createElement('a');
+                            link.className = 'pp-gallery-photo';
+                            link.href = photo.src;
+                            link.setAttribute(
+                                'aria-label',
+                                `Enlarge Christmas celebration photo ${index + 1}`
+                            );
+
+                            const img = document.createElement('img');
+                            img.alt = photo.alt;
+                            img.loading = 'lazy';
+                            img.decoding = 'async';
+                            img.src = photo.thumbnail || photo.src;
+
+                            link.appendChild(img);
+                            figure.appendChild(link);
+
+                            return figure;
+                        };
+
+                        // Update the gallery button and photo counter.
+                        const updateToggle = () => {
+                            const remaining = photoData.length - visibleCount;
+
+                            if (remaining > 0) {
+                                const nextBatch = Math.min(BATCH_SIZE, remaining);
+
+                                toggle.textContent =
+                                    `Load ${nextBatch} more ${nextBatch === 1 ? 'photo' : 'photos'} +`;
+                            } else {
+                                toggle.textContent = 'Show fewer photos −';
+                            }
+
+                            count.textContent =
+                                `Showing ${visibleCount} of ${photoData.length} photos`;
+                        };
+
+                        actions.hidden = false;
+                        updateToggle();
+
+                        // Load another batch or collapse the gallery.
+                        toggle.addEventListener('click', () => {
+                            if (visibleCount >= photoData.length) {
+                                Array.from(grid.children)
+                                    .slice(INITIAL_COUNT)
+                                    .forEach(figure => figure.remove());
+
+                                visibleCount = INITIAL_COUNT;
+
+                                section.scrollIntoView({
+                                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                                        ? 'auto'
+                                        : 'smooth',
+                                    block: 'start'
+                                });
+
+                                toggle.focus({ preventScroll: true });
+                            } else {
+                                const nextCount = Math.min(
+                                    visibleCount + BATCH_SIZE,
+                                    photoData.length
+                                );
+
+                                const fragment = document.createDocumentFragment();
+                                let firstNewPhoto = null;
+
+                                for (let i = visibleCount; i < nextCount; i++) {
+                                    const figure = createPhoto(photoData[i], i);
+
+                                    if (!firstNewPhoto) {
+                                        firstNewPhoto = figure.querySelector('a');
+                                    }
+
+                                    fragment.appendChild(figure);
+                                }
+
+                                grid.appendChild(fragment);
+                                visibleCount = nextCount;
+
+                                if (firstNewPhoto) {
+                                    firstNewPhoto.focus();
+                                }
+                            }
+
+                            updateToggle();
+                        });
+
+                        // If dialog is unsupported, photo links still open the image normally.
+                        if (typeof dialog.showModal !== 'function') return;
+
+                        const showPhoto = index => {
+                            current = (index + photoData.length) % photoData.length;
+                            full.alt = photoData[current].alt;
+                            full.src = photoData[current].src;
+                            position.textContent = `Photo ${current + 1} of ${photoData.length}`;
+                        };
+
+                        grid.addEventListener('click', event => {
+                            const link = event.target.closest('.pp-gallery-photo');
+                            if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                            const index = Array.from(grid.querySelectorAll('.pp-gallery-photo')).indexOf(link);
+                            if (index < 0) return;
+                            event.preventDefault();
+                            opener = link;
+                            showPhoto(index);
+                            dialog.showModal();
+                            close.focus();
+                        });
+                        close.addEventListener('click', () => dialog.close());
+                        dialog.querySelector('.pp-gallery-prev').addEventListener('click', () => showPhoto(current - 1));
+                        dialog.querySelector('.pp-gallery-next').addEventListener('click', () => showPhoto(current + 1));
+                        dialog.addEventListener('keydown', event => {
+                            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                                event.preventDefault();
+                                showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+                            }
+                        });
+                        dialog.addEventListener('click', event => {
+                            if (event.target !== dialog) return;
+                            const bounds = dialog.getBoundingClientRect();
+                            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                                event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+                        });
+                        dialog.addEventListener('close', () => {
+                            full.removeAttribute('src');
+                            if (opener) opener.focus();
+                        });
+                    })();
+                </script>
+
+                <!-- REGISTRATION STATUS: All tickets have been reserved. -->
                 <section class="pp-section pp-registration" id="pp-registration" aria-labelledby="pp-registration-title">
                     <div class="container">
                         <div class="pp-register-box">
                             <div>
-                                <p class="pp-eyebrow"><span aria-hidden="true">✦</span> You're invited</p>
-                                <h2 id="pp-registration-title">Join the celebration!</h2>
-                                <p>Bring your family, invite your friends and celebrate Paskong Pinoy with the OFCS community. Visit our registration page for ticket availability and event updates.</p>
+                                <p class="pp-eyebrow"><span aria-hidden="true">✦</span> Thank you for your support</p>
+                                <h2 id="pp-registration-title">Paskong Pinoy is sold out!</h2>
+                                <p>All tickets have been reserved and registration is now closed. Thank you for the overwhelming support from our community. We look forward to celebrating with everyone who has registered!</p>
                             </div>
                             <div class="pp-register-action">
-                                <a class="pp-btn pp-btn-light" href="https://www.eventbrite.com/e/paskong-pinoy-tickets-2003691376846?aff=oddtdtcreator" target="_blank" rel="noopener noreferrer">Register on Eventbrite <span aria-hidden="true">↗</span></a>
-                                <small>Registration opens in a new tab.</small>
+                                <span class="pp-sold-out-badge">Sold out</span>
+                                <small>Registration closed</small>
                             </div>
                         </div>
                     </div>
@@ -351,14 +634,14 @@
                         <div>
                             <p class="pp-eyebrow">Good to know</p>
                             <h2 id="pp-faq-title">Frequently asked questions</h2>
-                            <p>Can't find what you're looking for? Reach out to us at <a class="pp-text-link" href="mailto:info@ofcs.ca">info@ofcs.ca</a>.</p>
+                            <p>Can't find what you're looking for? Visit our Contact Us page or reach out to us at <a class="pp-text-link" href="mailto:info@ofcs.ca">info@ofcs.ca</a>.</p>
                         </div>
                         <div class="pp-faq">
-                            <details><summary>How do I register?</summary><p>Visit the <a href="#pp-registration">registration section</a> above to access the Eventbrite event page.</p></details>
-                            <details><summary>Can I bring my children?</summary><p>Family and children's admission details will be confirmed closer to the event.</p></details>
-                            <details><summary>Is there a dress code?</summary><p>Dress code information will be updated in the event details once confirmed.</p></details>
-                            <details><summary>Will food be provided?</summary><p>Food and dietary information will be shared when the program is finalized.</p></details>
-                            <details><summary>Is parking available at the venue?</summary><p>Parking information will be added once the venue details are confirmed.</p></details>
+                            <details><summary>Can I still register?</summary><p>Unfortunately, Paskong Pinoy is sold out and registration is now closed. Due to a limited capacity amount, only 150 tickets were available. Thank you for your interest and support! Feel free to reach out via email or our Contact us page if you have any questions!</p></details>
+                            <details><summary>Can I bring my children?</summary><p>Yes, all ages are welcome!</p></details>
+                            <details><summary>How do I get in?</summary><p>Upon doors opening, please have your tickets ready for each person you are with. These ticket's would have been sent to the email address used when registering. Someone will scan your ticket and then you can enter!</p></details>
+                            <details><summary>Will food be provided?</summary><p>Food will be provided in a potluck style! There will be plenty of different dishes to eat.</p></details>
+                            <details><summary>Is parking available at the venue?</summary><p>Parking is available although limited. If the parking lot is filled, you can park along the street where it is available/allowed.</p></details>
                         </div>
                     </div>
                 </section>
