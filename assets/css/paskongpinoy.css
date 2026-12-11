@@ -514,3 +514,22 @@ body:has(.pp-page .pp-gallery-dialog[open]) { overflow: hidden; }
 @media (max-width: 360px) {
   .pp-page .pp-gallery-nav span { display: none; }
 }
+
+/* Sponsor card with a name underneath the logo */
+.pp-page .pp-sponsor-with-name {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.pp-page .pp-sponsor-with-name img {
+    height: 75px;
+}
+
+.pp-page .pp-sponsor-name {
+    color: var(--pp-blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+}
